@@ -1,0 +1,11 @@
+<!-- HTML Placeholder para o Modal de Autenticação -->
+<div id="auth-modal-overlay" class="auth-modal-overlay">
+    <div class="auth-modal-content">
+        <h2 id="auth-modal-title">Login</h2>
+        <input type="email" id="auth-email" placeholder="Email" required>
+        <input type="password" id="auth-password" placeholder="Senha" required>
+        <button id="auth-submit-btn" onclick="handleAuth(false)">Entrar</button>
+        <p id="auth-toggle-link" class="toggle-link" onclick="openAuthModal(true)">Não tem conta? Registre-se</p>
+        <p class="toggle-link" onclick="closeAuthModal()">Fechar</p>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+/* CSS para Modal de Login/Registro */
+.auth-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.95); /* navy overlay */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-modal-content {
+    background: #f5f7fa;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 400px;
+    width: 90%;
+    color: #0F172A;
+}
+
+.auth-modal-content h2 {
+    color: #FFD700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.auth-modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.auth-modal-content button {
+    width: 100%;
+    padding: 12px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.auth-modal-content button:hover {
+    background: #3a7bd5;
+}
+
+.auth-modal-content .toggle-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #4a90e2;
+}
+
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .auth-modal-content {
+        margin: 20px;
+    }
+}

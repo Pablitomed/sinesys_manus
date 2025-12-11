@@ -1,0 +1,561 @@
+/*
+ * SYNESIS APP CSS - UNIFICADO
+ * Contém estilos globais, grid de demandas (Kit 2 CSS) e modal de autenticação.
+ */
+
+/* =================================================================
+ * 1. ESTILOS GLOBAIS E VARIÁVEIS
+ * ================================================================= */
+
+:root {
+    --color-navy: #0F172A;
+    --color-gold: #FFD700;
+    --color-light: #f5f7fa;
+    --color-green: #10B981;
+    --color-orange: #F59E0B;
+    --color-red: #EF4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--color-navy) 0%, #1e3a8a 100%);
+    color: var(--color-light);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header da Home */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.home-header h1 {
+    font-size: 2.5rem;
+    color: var(--color-gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.home-header button {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.home-header button:hover {
+    background: #e6c200;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* =================================================================
+ * 2. GRID DE DEMANDAS (KIT 2 CSS)
+ * ================================================================= */
+
+.demanda-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    overflow-x: hidden; /* Esconde a barra de rolagem horizontal no desktop */
+}
+
+.demanda-card {
+    background: #f5f7fa;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Inter', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    color: var(--color-navy);
+}
+
+.demanda-card::before {
+    content: attr(data-icon);
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.demanda-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.demanda-card .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.6) 0%, transparent 70%);
+    transform: scale(0);
+    animation: ripple-effect 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-effect {
+    to { transform: scale(4); opacity: 0; }
+}
+
+.demanda-card .tooltip {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-gold);
+    color: var(--color-navy);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: normal;
+    white-space: normal;
+    max-width: 280px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    line-height: 1.4;
+}
+
+.demanda-card:hover .tooltip {
+    opacity: 1;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    margin-top: 50px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+}
+
+.cta-section h2 {
+    color: var(--color-light);
+    margin-bottom: 20px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.cta-buttons button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cta-consultant {
+    background: #4a90e2;
+    color: white;
+}
+
+.cta-partner {
+    background: var(--color-gold);
+    color: var(--color-navy);
+}
+
+/* =================================================================
+ * 3. DASHBOARD CSS
+ * ================================================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    color: var(--color-gold);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info span {
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.user-info button {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.user-info button:hover {
+    background: #e6c200;
+}
+
+.nexus-card {
+    background: var(--color-navy);
+    border: 2px solid var(--color-gold);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.nexus-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--color-light);
+}
+
+.nexus-score {
+    font-size: 4rem;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.nexus-interpretation {
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.experts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.expert-card {
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.expert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+}
+
+.expert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.expert-header h3 {
+    font-size: 1.4rem;
+    color: var(--color-gold);
+}
+
+.expert-score {
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.expert-risk {
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.expert-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.expert-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.expert-content ul li {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: var(--color-light);
+}
+
+.expert-content ul li::before {
+    content: '•';
+    color: var(--color-gold);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.expert-card.teaser {
+    opacity: 0.6;
+    filter: blur(1px);
+}
+
+.expert-card.teaser:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.upsell-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.upsell-overlay button {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+.score-green {
+    background: var(--color-green);
+    color: var(--color-navy);
+}
+
+.score-orange {
+    background: var(--color-orange);
+    color: var(--color-navy);
+}
+
+.score-red {
+    background: var(--color-red);
+    color: var(--color-light);
+}
+
+.export-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.export-section h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.export-section select, .export-section button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.export-section select {
+    background: var(--color-light);
+    color: var(--color-navy);
+}
+
+.export-section button {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    transition: background 0.3s;
+}
+
+.export-section button:hover {
+    background: #e6c200;
+}
+
+/* =================================================================
+ * 4. AUTH MODAL CSS
+ * ================================================================= */
+
+.auth-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none; /* Inicialmente oculto */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-modal-content {
+    background: var(--color-navy);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 2px solid var(--color-gold);
+}
+
+.auth-modal-content h2 {
+    color: var(--color-gold);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.auth-modal-content input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #1e293b;
+    color: var(--color-light);
+    font-size: 1rem;
+}
+
+.auth-modal-content input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-modal-content button {
+    background: var(--color-green);
+    color: var(--color-navy);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.auth-modal-content button:hover {
+    background: #059669;
+}
+
+.toggle-link {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.toggle-link:hover {
+    color: var(--color-gold);
+}
+
+/* =================================================================
+ * 5. MEDIA QUERIES (RESPONSIVIDADE)
+ * ================================================================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .home-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .home-header h1 {
+        font-size: 2rem;
+    }
+
+    .demanda-grid {
+        grid-template-columns: 300px; /* Coluna única com largura fixa para swipe */
+        grid-auto-flow: column; /* Permite o scroll horizontal */
+        overflow-x: auto; /* Habilita o scroll horizontal */
+        justify-content: start; /* Alinha os itens ao início */
+        padding-bottom: 15px; /* Espaço para a barra de rolagem */
+        -webkit-overflow-scrolling: touch; /* Melhora o scroll em iOS */
+    }
+
+    .demanda-card {
+        min-width: 280px; /* Garante que o card não encolha */
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nexus-card {
+        padding: 20px;
+    }
+
+    .nexus-score {
+        font-size: 3rem;
+    }
+
+    .export-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
